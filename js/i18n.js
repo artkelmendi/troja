@@ -1,0 +1,51 @@
+/* Albanian lives in index.html. English lives here. Both are plain text: edit freely.
+   `letter` is the booking message; {tokens} become the form fields. */
+window.TROJA_TEXT = {
+  sq: {
+    'nav.open': 'Hap menynë', 'nav.close': 'Mbyll menynë', 'lang.switch': 'Switch to English', 'vid.pause': 'Ndal videon',
+    'letter.room': 'Përshëndetje Troja, dua një dhomë nga {from} deri më {to} për {n} persona. Quhem {name}.',
+    'letter.table': 'Përshëndetje Troja, dua një tavolinë më {from} në ora {time} për {n} persona. Quhem {name}.',
+    'f.from': 'Data e ardhjes', 'f.to': 'Data e largimit', 'f.day': 'Data', 'f.time': 'Ora', 'f.n': 'Numri i personave', 'f.name': 'Emri yt', 'f.nameph': 'emri yt',
+    'e.name': 'Shkruaje emrin, që ta dimë kë po presim.', 'e.date': 'Zgjidh datën.', 'e.past': 'Kjo datë ka kaluar. Zgjidh një tjetër.', 'e.order': 'Largimi duhet të jetë pas ardhjes.', 'e.time': 'Zgjidh orën.',
+    'copied': 'Mesazhi u kopjua. Dërgoje në {tel}.', 'copyfail': 'Kopjimi nuk u lejua nga shfletuesi. Na telefono në {tel}.'
+  },
+  en: {
+    'skip': 'Skip to content', 'nav.label': 'Main', 'nav.rooms': 'Rooms', 'nav.veranda': 'Veranda', 'nav.rest': 'Restaurant', 'nav.place': 'Find us', 'nav.book': 'Book',
+    'nav.open': 'Open menu', 'nav.close': 'Close menu', 'lang.switch': 'Kalo në shqip', 'vid.pause': 'Pause video',
+    'cta.room': 'Book a room', 'cta.table': 'Reserve a table',
+    'hero.h': 'Where you lose your mind and find your soul.',
+    'hero.p': 'A hotel and restaurant in Istog, Kosovo, under the mountains and across from the spring.',
+    'hall.h': 'In the legend, the horse hid what was inside. Ours opens the door.',
+    'hall.p': 'Trees between the tables, a fountain, and a bar full of light.',
+    'spring.h': 'A town named after water',
+    'spring.p': 'Istog is also called Burim, the spring. The name comes from the water that rises at the foot of these cliffs, and our hotel stands right across from it.',
+    'cliff.t': 'The Istog spring', 'cliff.p': 'You can see it from the rooms and the restaurant.',
+    'rooms.h': 'The quiet starts at the end of the corridor.',
+    'rooms.t': 'Wake up with the mountain at the window',
+    'rooms.p': 'Timber floors, soft lamplight and fresh linen. Draw the curtains and the green hillside is right there.',
+    'rooms.f1': 'A double and a single bed in the same room', 'rooms.f2': 'Rooms with a balcony facing the mountain', 'rooms.f3': 'Air conditioning and Wi‑Fi', 'rooms.f4': 'Parking in front of the hotel',
+    'rooms.tip': 'When you call, ask for a balcony on the spring side.',
+    'ver.h': 'The roof opens when the sky deserves it.', 'ver.day': 'By day, the tables sit above the treetops.', 'ver.dusk': 'At dusk, the lights of Istog come on below.',
+    'rest.h': 'The evening belongs to the table.',
+    'dish.h': 'The Troja veal special', 'dish.p': 'The plate our kitchen signs with the name of the house.',
+    'dish.1': 'Hollandaise demi‑glace', 'dish.2': 'Rice', 'dish.3': 'Fresh vegetables', 'dish.4': 'Tartar sauce', 'dish.5': 'Croquettes', 'dish.6': 'Veal',
+    'kitchen.p': 'From pan to plate, before the conversation cools.',
+    'bar.c': 'At the bar, a horse watches you from the wall.', 'fount.c': 'The fountain inside the dining room.', 'soup.c': 'Soup is served in front of you.',
+    'rest.cta': 'Your table is waiting. Restaurant: +383\u00a048\u00a0766\u00a0100.',
+    'kids.h': 'Little Trojans get a fortress of their own.', 'kids.p': 'The playground is outside in the fresh air, with a tunnel slide and a spiral one.',
+    'place.h': 'Easy to find: look for the horse.', 'place.c': 'Kosovo', 'place.map': 'Open in Maps',
+    'book.h': 'Tell us when you’re coming.', 'book.what': 'What would you like to book?', 'book.room': 'Room', 'book.table': 'Table',
+    'book.sms': 'Send by SMS', 'book.copy': 'Copy the message', 'book.note': 'The hotel confirms your booking by phone or message.',
+    'letter.room': 'Hello Troja, I’d like a room from {from} to {to} for {n} people. My name is {name}.',
+    'letter.table': 'Hello Troja, I’d like a table on {from} at {time} for {n} people. My name is {name}.',
+    'f.from': 'Arrival date', 'f.to': 'Departure date', 'f.day': 'Date', 'f.time': 'Time', 'f.n': 'Number of people', 'f.name': 'Your name', 'f.nameph': 'your name',
+    'e.name': 'Add your name so we know who to expect.', 'e.date': 'Pick a date.', 'e.past': 'That date has passed. Pick another.', 'e.order': 'Departure has to be after arrival.', 'e.time': 'Pick a time.',
+    'copied': 'Message copied. Send it to {tel}.', 'copyfail': 'Your browser didn’t allow copying. Call us on {tel}.',
+    'ftr.rooms': 'Rooms', 'ftr.rest': 'Restaurant', 'ftr.since': 'Our doors opened on 13 May 2021, at 13:00.',
+    'alt.hall': 'The Troja dining room in the evening, trees between the tables and the bar lit up', 'alt.horse': 'The white horse statue in front of Hotel Troja', 'alt.drone': 'Aerial view of Hotel Troja below the mountain', 'alt.cliff': 'The Istog spring coming out of the cliffs across from the hotel',
+    'alt.corridor': 'The corridor to the rooms', 'alt.room': 'Room with a double and a single bed, morning light through the curtains', 'alt.night': 'Lamplit room with a timber floor', 'alt.balcony': 'Room with a balcony facing the mountain', 'alt.towels': 'Fresh towels',
+    'alt.dusk': 'The veranda at dusk with the roof open and the lights of Istog below', 'alt.day': 'The veranda by day with the roof closed and the green mountain opposite',
+    'alt.dish': 'The Troja veal plate with croquettes, rice, vegetables and tartar sauce', 'alt.kitchen': 'The Troja kitchen plating up', 'alt.bar': 'Red wine at the bar with a horse portrait behind', 'alt.fountain': 'The lit fountain inside the restaurant', 'alt.soup': 'Soup being served at the table', 'alt.evening': 'A walk through the dining rooms in the evening',
+    'alt.kids': 'The playground with its slides', 'alt.sign': 'The Hotel Troja sign in front of the cliffs', 'alt.violet': 'Hotel Troja lit up under a violet sky'
+  }
+};
