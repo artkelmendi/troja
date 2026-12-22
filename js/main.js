@@ -9,6 +9,7 @@
   const span = (p, a, b) => clamp((p - a) / (b - a));          // progress inside a sub-range
   const soft = t => t * t * (3 - 2 * t);
   if (!calm) { root.classList.add('motion'); gsap.registerPlugin(ScrollTrigger); gsap.ticker.lagSmoothing(0); ScrollTrigger.config({ ignoreMobileResize: true }); }
+  else root.classList.remove('gated');
 
   /* ---------------------------------------------------------------- language */
   const T = window.TROJA_TEXT;
@@ -33,6 +34,30 @@
     if (!calm) ScrollTrigger.refresh();
   }
 
+  // the words leave, change and return from top to bottom; the reader keeps their place
+  let switching = false;
+  async function switchLang(l) {
+    if (calm || !document.body.animate) return setLang(l);
+    if (switching) return; switching = true;
+    const seen = $$('[data-i18n], #letter, #call, #lang, #dishLines').map(el => ({ el, r: el.getBoundingClientRect() })).filter(({ r }) => r.width && r.bottom > 0 && r.top < innerHeight);
+    const btn = el => el.classList.contains('btn'), late = r => clamp(r.top / innerHeight) * 140;
+    const off = seen.map(({ el, r }) => el.animate(btn(el) ? { color: 'transparent' } : { opacity: 0, translate: '0 -8px' }, { duration: 230, delay: late(r) * .5, easing: 'ease-in', fill: 'forwards' }));
+    await Promise.all(off.map(a => a.finished.catch(() => {})));
+    const line = innerHeight * .4;
+    const hold = seen.map(s => s.el).find(el => el.matches('main [data-i18n]') && !el.closest('.pin')) || $$('main > section').find(s => s.getBoundingClientRect().bottom > line) || document.body;
+    const before = hold.getBoundingClientRect().top;
+    setLang(l);
+    const y = scrollY + hold.getBoundingClientRect().top - before;
+    if (Math.abs(y - scrollY) > 1) { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' }); }
+    off.forEach(a => a.cancel());
+    seen.forEach(({ el, r }) => {
+      const o = { duration: 620, delay: late(r), easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' };
+      if (btn(el)) { el.animate([{ color: 'transparent' }, {}], o); el.animate([{ width: r.width + 'px' }, { width: el.getBoundingClientRect().width + 'px' }], { duration: 520, easing: o.easing }); }
+      else el.animate([{ opacity: 0, translate: '0 12px' }, {}], o);
+    });
+    switching = false;
+  }
+
   /* ------------------------------------------------------------------ header */
   const hdr = $('#hdr'), nav = $('#nav'), burger = $('#burger');
   let lastY = 0;
@@ -49,7 +74,7 @@
   }
   burger.addEventListener('click', () => menu(!nav.classList.contains('on')));
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('on')) { menu(false); burger.focus(); } });
-  $('#lang').addEventListener('click', () => setLang(lang === 'sq' ? 'en' : 'sq'));
+  $('#lang').addEventListener('click', () => switchLang(lang === 'sq' ? 'en' : 'sq'));
 
   /* ----------------------------------------------------------- smooth scroll */
   let lenis = null;
@@ -308,8 +333,22 @@
     .to(letters, { keyframes: { opacity: [.06, .9, .3, 1], easeEach: 'none' }, duration: .4, stagger: .13 }, .85)
     .to(heroCopy.children, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: .09 }, .5)
     .set([plate, horse], { clearProps: 'filter' }).set('.lamp', { display: 'none' });
-  const go = () => intro.play();
-  Promise.race([Promise.all([plate, horse].map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 2500))]).then(() => scrollY > innerHeight * .3 ? intro.progress(1) : go());
+  const go = () => intro.play(), shut = () => root.classList.remove('gated');
+  function openGate() {
+    if (!root.classList.contains('gated')) return go();
+    const tl = gsap.timeline({ onComplete: shut })
+      .to('.g-mark', { fill: '#F1EDE1', stroke: '#F1EDE1', duration: .4 }, 0)
+      .to('.g-seam', { scaleY: 1, duration: .55, ease: 'power3.inOut' }, .2)
+      .to('.g-svg', { scale: 1.3, opacity: 0, duration: .5, ease: 'power2.in' }, .45)
+      .to('.g-l', { xPercent: -101, duration: 1.3, ease: 'expo.inOut' }, .5)
+      .to('.g-r', { xPercent: 101, duration: 1.3, ease: 'expo.inOut' }, .5)
+      .to('.g-seam', { opacity: 0, duration: .35 }, .95)
+      .fromTo(hero, { scale: 1.16 }, { scale: 1, duration: 2.4, ease: 'expo.out', clearProps: 'transform' }, .85)
+      .add(go, .9);
+    // nobody should have to wait for it
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => { tl.timeScale(3); intro.timeScale(2); }, { once: true, passive: true }));
+  }
+  Promise.race([Promise.all([plate, horse].map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 2500))]).then(() => new Promise(r => setTimeout(r, root.classList.contains('gated') ? Math.max(0, 1450 - performance.now()) : 0))).then(() => { if (scrollY > innerHeight * .3) { shut(); intro.progress(1); } else openGate(); });
 
   const scene = (el, draw) => ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom bottom', onUpdate: s => draw(s.progress), onRefresh: s => draw(s.progress) });
   scene('#top', p => {
